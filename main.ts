@@ -37,6 +37,13 @@ function checkGate(text: string): void {
   if (text.includes("\n") || text.includes("\r")) {
     throw new Error("recipe must be one single line");
   }
+  // The competition promises exactly three ingredients, listed before
+  // the colon: cabbage, miso, butter. Count them so a future edit of
+  // the line cannot quietly smuggle in a fourth.
+  const listed = text.split(":")[0].split(",").filter((s) => s.trim());
+  if (listed.length !== 3) {
+    throw new Error(`recipe lists ${listed.length} ingredients, want 3`);
+  }
 }
 
 checkGate(RECIPE);
